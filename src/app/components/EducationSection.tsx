@@ -11,7 +11,7 @@ const educations = [
   {
     school: "메가스터디 IT 아카데미",
     degree: "AI 서비스 개발자 과정",
-    period: "2026.08 - 2026.11 (수강 중)",
+    period: "2026.08 - 2026.11",
     achievements: [
       "LangChain, LangGraph 기반 AI 서비스 개발 학습",
       "재직 중 병행 수강 (평일 야간과 주말, 주 3회)"

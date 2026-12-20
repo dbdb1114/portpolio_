@@ -43,7 +43,7 @@ export function AboutSection() {
             <strong className="text-gray-900">사내 안전관리 솔루션 백엔드(Spring Boot, JPA, MS SQL)와 React/Nuxt 프론트엔드를 함께 맡는 풀스택 개발자</strong>입니다.
             <br /><br />
             테스트 없이 인수한 백엔드는 특성화 테스트로 현재 동작을 고정한 뒤 고칩니다.
-            프론트엔드에서는 고객사별 분기 구조를 템플릿 단위 설정으로 재설계했습니다.
+            프론트엔드에서는 고객사별로 흩어진 브랜치를 하나의 메인 브랜치로 모았습니다.
             영상통화 녹화본 누락 장애를 Linux 서버와 Docker 컨테이너 로그로 특정해 복구했습니다.
             Jenkins 빌드 OOM은 원인부터 잡아 피크 메모리를 약 42% 줄였습니다.
             <br /><br />

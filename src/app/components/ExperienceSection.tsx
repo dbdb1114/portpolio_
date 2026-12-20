@@ -16,15 +16,14 @@ const experiences = [
           "목록 조회 API N+1 개선",
           "같은 DTO를 쓰는 보고서 API가 깨지지 않도록 벌크 조회 로직을 공통 쿼리 클래스로 분리",
           "변경 전 테이블별 접근 경로(JPA, 네이티브 쿼리, 저장 프로시저)를 전수 확인해 숨은 스키마 의존성 식별",
-          "go2rtc 연동 CCTV(RTSP) 송출을 작업 기간에 맞춰 자동 등록하고 해제하는 기능 개발",
+          "현장 CCTV 관제 백엔드와 카메라, NVR 연동 서비스(watt-vms) 단독 개발",
           "AI 에이전트 작업에 컴파일, 전체 테스트, 변경 대상별 테스트를 완료 조건으로 두고 Claude Code 훅으로 강제"
         ]
       },
       {
         label: "프론트엔드",
         items: [
-          "고객사별로 흩어진 레포 통합",
-          "운영 중 분기 기준이 템플릿임을 파악해 DB 기반 템플릿 설정으로 재설계 주도",
+          "고객사별로 흩어진 레포와 브랜치를 하나의 메인 브랜치로 통합",
           "Jenkins 빌드 OOM 원인을 webpack 병렬 워커로 특정해 피크 메모리 약 42% 절감",
           "Google OTP 2차 인증, 웹 설문 등 신규 기능을 설계부터 매뉴얼, 고객 대응까지 담당"
         ]
@@ -35,7 +34,9 @@ const experiences = [
           "영상통화 녹화본 누락 장애를 Linux 서버와 Docker 컨테이너 로그로 원인 특정해 복구",
           "하드코딩된 TURN 자격증명을 HMAC 기반 임시 자격증명으로 전환하는 개선 제안 및 주도",
           "인증번호가 브라우저에 노출되는 취약점 발견 및 조치",
-          "고객사 내부망 Linux 서버에 직접 배포"
+          "고객사 내부망 Linux 서버에 직접 배포",
+          "한국철도공사, 한국지역난방공사 납품 솔루션의 서버 인증서 교체와 JDK 전환(Amazon Corretto 8)",
+          "서버별로 다른 배포 방식(Docker, Podman, pm2, Tomcat, Windows)을 전수 파악해 구성 문서와 구성도로 정리"
         ]
       }
     ]
@@ -56,7 +57,7 @@ const experiences = [
   },
   {
     company: "제타럭스 시스템",
-    position: "웹 개발자",
+    position: "백엔드 개발자",
     period: "2024.07 - 2025.01",
     description: "공공기관 공간 및 데이터 관리 시스템(SI)의 백엔드와 관리자 화면을 개발했습니다. (Spring Boot, MyBatis, PostgreSQL, JSP, Vanilla JS, Docker)",
     groups: [
@@ -90,7 +91,7 @@ const experiences = [
   },
   {
     company: "시스플랫",
-    position: "웹 개발자 (인턴)",
+    position: "백엔드 개발자 (인턴)",
     period: "2023.09 - 2023.12",
     description: "공공기관 민원 콜센터 웹 애플리케이션의 유지보수와 신규 기능 개발을 Sprint 단위로 맡았습니다. (Spring, jQuery, Oracle, MariaDB)",
     groups: [
@@ -105,7 +106,7 @@ const experiences = [
   },
   {
     company: "주식회사 이상",
-    position: "웹 개발자 (프리랜서)",
+    position: "풀스택 개발자 (프리랜서)",
     period: "2023.03 - 2023.07",
     description: "FEMS 공장 데이터 시각화 웹 시스템을 외주 개발했습니다. 2인 팀에서 백엔드 전담, 화면 80%를 맡았습니다.",
     groups: [
