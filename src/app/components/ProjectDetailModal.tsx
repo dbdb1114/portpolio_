@@ -13,6 +13,7 @@ interface ProjectDetail {
   tasks: {
     title: string;
     items: string[];
+    groups?: { title: string; items: string[] }[];
   }[];
   tech: string[];
   link?: string;
@@ -141,6 +142,9 @@ export function ProjectDetailModal({ isOpen, onClose, project }: ProjectDetailMo
                   <div className="flex flex-wrap gap-4 text-sm text-gray-500">
                     <div>
                       <span className="font-semibold text-gray-700">기간:</span> {project.period}
+                      {project.period.endsWith("현재") && (
+                        <span className="ml-2 px-2 py-0.5 text-xs font-medium text-blue-700 bg-blue-50 rounded-full">진행 중</span>
+                      )}
                     </div>
                     {project.team && (
                       <div>
@@ -186,6 +190,19 @@ export function ProjectDetailModal({ isOpen, onClose, project }: ProjectDetailMo
                           </li>
                         ))}
                       </ul>
+                      {task.groups?.map((group) => (
+                        <div key={group.title} className="ml-4 mt-3">
+                          <p className="text-sm font-medium text-gray-700 mb-2">{group.title}</p>
+                          <ul className="space-y-2 ml-3">
+                            {group.items.map((item, index) => (
+                              <li key={index} className="text-gray-600 leading-relaxed flex gap-2">
+                                <span className="text-gray-400">•</span>
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
                     </div>
                   ))}
                 </div>

@@ -1,13 +1,17 @@
 import { motion } from "motion/react";
-import { GraduationCap, Calendar, Award } from "lucide-react";
+import type { ReactNode } from "react";
+import { GraduationCap, Calendar, Award, BookOpen } from "lucide-react";
 
-const educations = [
+const degrees = [
   {
     school: "학점은행제",
     degree: "컴퓨터과학과 학사",
     period: "2027.02 취득 예정",
-    achievements: []
-  },
+    achievements: [] as string[]
+  }
+];
+
+const courses = [
   {
     school: "메가스터디 IT 아카데미",
     degree: "AI 서비스 개발자 과정",
@@ -54,16 +58,6 @@ const certifications = [
     issuer: "한국산업인력공단",
     date: "2025.12"
   },
-  {
-    name: "컴퓨터활용능력 2급",
-    issuer: "대한상공회의소",
-    date: "2025.05"
-  },
-  {
-    name: "정보처리산업기사",
-    issuer: "한국산업인력공단",
-    date: "2024.12"
-  }
 ];
 
 export function EducationSection() {
@@ -77,108 +71,36 @@ export function EducationSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <div className="text-sm text-gray-500 mb-4">04. Education</div>
-          <h2 className="text-4xl font-bold text-gray-900 mb-12">학력, 교육 및 자격증</h2>
+          <h2 className="text-4xl font-bold text-gray-900 mb-12">학력, 자격증 및 교육 과정</h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Left: Education */}
-          <div className="lg:col-span-2">
-            <motion.h3
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2"
-            >
-              <GraduationCap className="w-6 h-6" />
-              학력 및 교육 과정
-            </motion.h3>
-
-            <div className="space-y-6">
-              {educations.map((edu, index) => (
-                <motion.div
-                  key={edu.school + edu.degree}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{
-                    duration: 0.6,
-                    delay: 0.3 + index * 0.2,
-                    ease: "easeOut"
-                  }}
-                  className="bg-gray-50 p-6 rounded-xl border border-gray-100"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
-                    <div>
-                      <h4 className="text-xl font-bold text-gray-900 mb-1">
-                        {edu.school}
-                      </h4>
-                      <p className="text-gray-600">{edu.degree}</p>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
-                      <Calendar className="w-4 h-4" />
-                      <span>{edu.period}</span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    {edu.achievements.map((achievement, achIndex) => (
-                      <motion.div
-                        key={achievement}
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{
-                          duration: 0.4,
-                          delay: 0.4 + index * 0.2 + achIndex * 0.1,
-                          ease: "easeOut"
-                        }}
-                        className="text-sm text-gray-600 flex items-start gap-2"
-                      >
-                        <span className="text-gray-400">•</span>
-                        <span>{achievement}</span>
-                      </motion.div>
-                    ))}
-                  </div>
-                </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+          <div>
+            <SubHeading icon={<GraduationCap className="w-6 h-6" />}>학력</SubHeading>
+            <div className="space-y-4">
+              {degrees.map((edu, index) => (
+                <EduCard key={edu.school} edu={edu} index={index} />
               ))}
             </div>
           </div>
 
-          {/* Right: Certifications */}
           <div>
-            <motion.h3
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2"
-            >
-              <Award className="w-6 h-6" />
-              자격증
-            </motion.h3>
-
-            <div className="space-y-4">
+            <SubHeading icon={<Award className="w-6 h-6" />}>자격증</SubHeading>
+            <div className="space-y-3">
               {certifications.map((cert, index) => (
                 <motion.div
                   key={cert.name}
-                  initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{
-                    duration: 0.5,
-                    delay: 0.4 + index * 0.15,
-                    ease: "easeOut"
-                  }}
-                  whileHover={{
-                    y: -5,
-                    transition: { duration: 0.2 }
-                  }}
-                  className="bg-gradient-to-br from-gray-900 to-gray-700 p-5 rounded-xl text-white shadow-lg"
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1, ease: "easeOut" }}
+                  className="bg-gradient-to-br from-gray-900 to-gray-700 px-5 py-4 rounded-xl text-white shadow-lg flex items-center justify-between gap-4"
                 >
-                  <h4 className="font-bold mb-2">{cert.name}</h4>
-                  <p className="text-sm text-gray-300 mb-2">{cert.issuer}</p>
-                  <div className="text-xs text-gray-400 flex items-center gap-1">
+                  <div>
+                    <h4 className="font-bold">{cert.name}</h4>
+                    <p className="text-sm text-gray-300">{cert.issuer}</p>
+                  </div>
+                  <div className="text-xs text-gray-400 flex items-center gap-1 shrink-0">
                     <Calendar className="w-3 h-3" />
                     {cert.date}
                   </div>
@@ -187,7 +109,56 @@ export function EducationSection() {
             </div>
           </div>
         </div>
+
+        <SubHeading icon={<BookOpen className="w-6 h-6" />}>교육 과정</SubHeading>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {courses.map((edu, index) => (
+            <EduCard key={edu.degree} edu={edu} index={index} />
+          ))}
+        </div>
       </div>
     </section>
+  );
+}
+
+function SubHeading({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+  return (
+    <motion.h3
+      initial={{ opacity: 0, x: -20 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: 0.2 }}
+      className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2"
+    >
+      {icon}
+      {children}
+    </motion.h3>
+  );
+}
+
+function EduCard({ edu, index }: { edu: { school: string; degree: string; period: string; achievements: string[] }; index: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, delay: 0.3 + index * 0.15, ease: "easeOut" }}
+      className="bg-gray-50 p-6 rounded-xl border border-gray-100 h-full"
+    >
+      <h4 className="text-xl font-bold text-gray-900 mb-1">{edu.school}</h4>
+      <p className="text-gray-600 mb-2">{edu.degree}</p>
+      <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+        <Calendar className="w-4 h-4" />
+        <span>{edu.period}</span>
+      </div>
+      <div className="space-y-1">
+        {edu.achievements.map((achievement) => (
+          <div key={achievement} className="text-sm text-gray-600 flex items-start gap-2">
+            <span className="text-gray-400">•</span>
+            <span>{achievement}</span>
+          </div>
+        ))}
+      </div>
+    </motion.div>
   );
 }

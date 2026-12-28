@@ -44,13 +44,13 @@ export function AboutSection() {
             <br /><br />
             테스트 없이 인수한 백엔드는 특성화 테스트로 현재 동작을 고정한 뒤 고칩니다.
             프론트엔드에서는 고객사별로 흩어진 브랜치를 하나의 메인 브랜치로 모았습니다.
-            영상통화 녹화본 누락 장애를 Linux 서버와 Docker 컨테이너 로그로 특정해 복구했습니다.
-            Jenkins 빌드 OOM은 원인부터 잡아 피크 메모리를 약 42% 줄였습니다.
+            영상통화 녹화본 누락 장애를 Linux 서버와 Docker 컨테이너 로그에서 원인을 찾아 복구했습니다.
+            Jenkins 빌드 OOM은 원인을 찾아 피크 메모리를 약 42% 줄였습니다.
             <br /><br />
-            생성형 AI는{" "}
-            <strong className="text-gray-900">컴파일, 전체 테스트, 변경 대상별 테스트를 완료 조건으로 거는 검증 절차와 함께</strong>{" "}
-            씁니다. 백엔드와 프론트엔드를 모두 맡아 봤기 때문에{" "}
-            <strong className="text-gray-900">API 응답이 바뀌면 어느 화면이 깨지는지 알고, 그 감각으로 설계</strong>합니다.
+            생성형 AI로 작업할 때는{" "}
+            <strong className="text-gray-900">컴파일과 테스트 통과를 완료 조건으로</strong>{" "}
+            둡니다. 백엔드와 프론트엔드를 모두 맡아{" "}
+            <strong className="text-gray-900">API를 바꿀 때 영향받는 화면을 알고 설계</strong>합니다.
           </motion.p>
 
           <motion.div
