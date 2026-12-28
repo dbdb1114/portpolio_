@@ -39,18 +39,15 @@ export function AboutSection() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-gray-600 mb-8 leading-relaxed"
           >
-            SI 백엔드(Spring Boot, MyBatis)에서 시작해, 지금은 스타트업에서{" "}
-            <strong className="text-gray-900">사내 안전관리 솔루션 백엔드(Spring Boot, JPA, MS SQL)와 React/Nuxt 프론트엔드를 함께 맡는 풀스택 개발자</strong>입니다.
-            <br /><br />
-            테스트 없이 인수한 백엔드는 특성화 테스트로 현재 동작을 고정한 뒤 고칩니다.
-            프론트엔드에서는 고객사별로 흩어진 브랜치를 하나의 메인 브랜치로 모았습니다.
-            영상통화 녹화본 누락 장애를 Linux 서버와 Docker 컨테이너 로그에서 원인을 찾아 복구했습니다.
-            Jenkins 빌드 OOM은 원인을 찾아 피크 메모리를 약 42% 줄였습니다.
-            <br /><br />
-            생성형 AI로 작업할 때는{" "}
-            <strong className="text-gray-900">컴파일과 테스트 통과를 완료 조건으로</strong>{" "}
-            둡니다. 백엔드와 프론트엔드를 모두 맡아{" "}
-            <strong className="text-gray-900">API를 바꿀 때 영향받는 화면을 알고 설계</strong>합니다.
+            산업 안전관리 솔루션 회사의 풀스택 개발자입니다.{" "}
+            <strong className="text-gray-900">안전관리 솔루션 백엔드와 스마트 글라스 기반 솔루션의 프론트엔드</strong>를 맡고 있습니다.
+            프론트엔드 개발자로 입사했지만, 서버 운영 업무도 직접 처리했습니다.
+            데브옵스 담당자가 자리를 비웠을 때 공기업 내부망 서버의 인증서를 교체했습니다.
+            같은 환경에서 JDK 버전 변경도 맡았습니다.
+            에이전트로 개발할 때는{" "}
+            <strong className="text-gray-900">제가 정해 둔 작업 절차</strong>를 따릅니다.
+            용어와 문서 양식을 미리 정하고, 검증을 통과한 결과만 코드에 반영합니다.
+            업계 변화를 따라가기 위해 꾸준히 공부하고 있습니다.
           </motion.p>
 
           <motion.div
