@@ -5,7 +5,7 @@ const experiences = [
   {
     company: "주식회사 와트",
     position: "풀스택 개발자",
-    period: "2026.01 - 재직 중 (계약직)",
+    period: "2026.01 - 재직 중",
     description: "사내 안전관리 솔루션 백엔드(Spring Boot, JPA, MS SQL)를 2026.09부터 인수해 운영하고, 관리 웹과 다자간 영상통화 서비스 프론트엔드를 개발 및 운영합니다.",
     groups: [
       {
