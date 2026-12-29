@@ -196,7 +196,7 @@ const mainProjects = [
     company: "주식회사 이상 (외주 개발)",
     description: "공장 에너지 사용량 데이터를 시각화하는 웹 시스템 외주 개발입니다. 2인 팀에서 백엔드 전담, 화면 80%를 맡았습니다.",
     tech: ["Java", "Spring Boot", "MySQL", "Thymeleaf", "Chart.js"],
-    period: "2023.03 - 2023.07",
+    period: "2023.04 - 2023.06",
     role: "풀스택",
     team: "2명",
     images: [
@@ -264,7 +264,7 @@ const subProjects = [
     company: "항해99 취업 리부트",
     description: "특정 시간에 오픈되는 선착순 판매 서비스입니다. 1인 개발로 진행했습니다.",
     tech: ["Spring Boot", "Spring WebFlux", "Spring Cloud", "JPA", "MySQL", "Redis", "Docker", "nGrinder"],
-    period: "2024.02 - 2024.05",
+    period: "2024.03 - 2024.06",
     role: "백엔드",
     team: "1명",
     images: [],

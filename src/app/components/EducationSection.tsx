@@ -5,7 +5,7 @@ import { GraduationCap, Calendar, Award, BookOpen } from "lucide-react";
 const degrees = [
   {
     school: "학점은행제",
-    degree: "컴퓨터과학과 학사",
+    degree: "컴퓨터공학과 학사",
     period: "2027.02 취득 예정",
     achievements: [] as string[]
   }
@@ -33,7 +33,7 @@ const courses = [
   {
     school: "항해99",
     degree: "취업 리부트",
-    period: "2024.02 - 2024.05",
+    period: "2024.03 - 2024.06",
     achievements: [
       "Spring Cloud 기반 MSA 아키텍처 설계",
       "Redisson 분산락 기반 동시성 처리",
