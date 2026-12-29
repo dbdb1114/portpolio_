@@ -19,6 +19,16 @@ interface ProjectDetail {
   link?: string;
 }
 
+// 항목 안의 [글자](주소)를 링크로 바꿔 보여준다
+function renderItem(text: string) {
+  return text.split(/(\[[^\]]+\]\(https:\/\/[^)]+\))/).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\((https:\/\/[^)]+)\)$/);
+    return m ? (
+      <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer" className="text-blue-600 underline hover:text-blue-800">{m[1]}</a>
+    ) : part;
+  });
+}
+
 interface ProjectDetailModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -186,7 +196,7 @@ export function ProjectDetailModal({ isOpen, onClose, project }: ProjectDetailMo
                         {task.items.map((item, index) => (
                           <li key={index} className="text-gray-600 leading-relaxed flex gap-2">
                             <span className="text-gray-400">•</span>
-                            <span>{item}</span>
+                            <span>{renderItem(item)}</span>
                           </li>
                         ))}
                       </ul>
@@ -197,7 +207,7 @@ export function ProjectDetailModal({ isOpen, onClose, project }: ProjectDetailMo
                             {group.items.map((item, index) => (
                               <li key={index} className="text-gray-600 leading-relaxed flex gap-2">
                                 <span className="text-gray-400">•</span>
-                                <span>{item}</span>
+                                <span>{renderItem(item)}</span>
                               </li>
                             ))}
                           </ul>
