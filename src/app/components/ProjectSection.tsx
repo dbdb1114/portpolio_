@@ -37,7 +37,7 @@ const mainProjects = [
   {
     title: "현장 CCTV 실시간 관제 시스템",
     company: "주식회사 와트",
-    description: "고객사 안전관리 솔루션의 CCTV(IP 카메라) 관제 백엔드와, 카메라와 NVR을 다루는 장치 연동 서비스를 단독 개발했고, 내부 테스트까지 마쳤습니다. 관제 화면은 다른 개발자가 맡았습니다.",
+    description: "고객사 안전관리 솔루션의 CCTV(IP 카메라) 관제 백엔드와, 카메라와 NVR을 다루는 장치 연동 서비스를 단독 개발했고, 내부 테스트까지 마쳤습니다 (2027년 납품 예정). 관제 화면은 다른 개발자가 맡았습니다.",
     tech: ["Java", "Spring Boot", "JPA", "PostgreSQL", "MS SQL", "go2rtc", "Nginx", "Docker"],
     period: "2026.09 - 현재",
     role: "백엔드",
@@ -57,7 +57,7 @@ const mainProjects = [
           ] },
           { title: "실시간 제어", items: [
             "PTZ 제어권과 양방향 음성 세션을 소유자 기준으로 관리",
-            "브라우저가 연결을 닫지 않으면 카메라 스피커가 점유되는 문제를 오픈소스(go2rtc)에 연결 단위 종료 API(테스트 포함)를 추가해 해결하고 내부 테스트로 확인. 같은 수정을 [go2rtc PR #2600](https://github.com/AlexxIT/go2rtc/pull/2600)으로 제출"
+            "브라우저가 연결을 닫지 않으면 카메라 스피커가 점유되는 문제를 오픈소스(go2rtc)에 연결 단위 종료 API(테스트 포함)를 추가해 해결하고 내부 테스트로 확인. 같은 수정을 [go2rtc PR #2600](https://github.com/AlexxIT/go2rtc/pull/2600)으로 제출 (검토 중)"
           ] }
         ]
       },
